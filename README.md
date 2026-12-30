@@ -8,6 +8,8 @@
 
 An active ragdoll written in Rust. The characters stand, walk, stumble, fall and get up again with their own muscles, helped by a small neural network. No animation is played: muscles push, joints hold, and the physics decides what comes of it.
 
+<p align="center"><a href="https://youtu.be/jErkIHdxkq4"><img src="https://i.ytimg.com/vi/jErkIHdxkq4/maxresdefault.jpg" width="640" alt="Watch the film: bodies fall and get up in snow, mud, water and a braking train"></a><br><b>Watch the film</b> (1:42). The bodies move by Yatmaz, their models are not part of it.</p>
+
 <p align="center"><img src="docs/media/getting-up.gif" width="640" alt="Three bodies fall on their backs and get up"></p>
 
 **[Try it in your browser](https://akatdev.github.io/yatmaz/)**, nothing to install. The page has about 60 scenarios and an empty stage of your own.
