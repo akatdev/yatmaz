@@ -1,0 +1,13 @@
+[package]
+name = "yatmaz-core"
+version = "0.6.0"
+edition = "2024"
+license = "MIT"
+description = "Active ragdoll characters that stand, step, fall and get up with their own muscles"
+
+[dependencies]
+rapier3d = { version = "=0.36.1", features = ["enhanced-determinism"] }
+
+[features]
+# Opens the inner settings to the examples, as `catch 641=3`.
+tune = []

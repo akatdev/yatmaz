@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yatmaz Active Ragdoll</title>
+<meta name="description" content="An active ragdoll written in Rust. Push, strike or trip bodies of any weight and age on any ground, and watch them fall and get up by themselves.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap">
+<link rel="stylesheet" href="lab/lab.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+</head>
+<body>
+<nav id="list" aria-label="Scenarios">
+ <div class="top">
+  <div class="logo"><svg viewBox="0 0 40 32" aria-hidden="true"><path d="M7 0H16L20 12L30 0H40L23 20L20 32H11L14 20Z"/></svg>YATMAZ</div>
+  <button id="close" class="plain">Close</button>
+ </div>
+ <a id="free" href="#build"><b>Build your own</b><span>An empty stage: push, shoot, burn, walk</span></a>
+ <div id="groups"></div>
+</nav>
+<main>
+ <header>
+  <button id="menu">Scenarios</button>
+  <div class="title"><h1 id="name"></h1><p id="look"></p></div>
+  <div class="tools">
+   <a id="source" href="https://github.com/akatdev/yatmaz" target="_blank" rel="noopener">GitHub</a>
+   <button id="change" aria-expanded="false" aria-controls="side">Change</button>
+   <button id="details" aria-expanded="false" aria-controls="side">Details</button>
+  </div>
+ </header>
+ <div id="work">
+  <section id="film">
+   <div id="scene">
+    <canvas id="stage" aria-label="Bodies side by side. Drag to turn, scroll to zoom"></canvas>
+    <div id="labels"></div>
+    <div id="after" hidden><button id="replay">Watch again</button><button id="slowly">Watch in slow motion</button><button id="following" class="go"></button></div>
+    <div id="loading">Preparing the bodies…</div>
+   </div>
+   <div id="caption"></div>
+   <canvas id="track" tabindex="0" role="slider" aria-label="Time. Drag or use the arrow keys" aria-valuemin="0"></canvas>
+   <div class="row" id="player">
+    <button id="play" class="go icon" aria-label="Play or pause" title="Play / pause (Space)">▶</button>
+    <button id="restart" title="Restart (R)">Restart</button>
+    <button id="prev" class="icon wide" aria-label="Previous frame" title="Previous frame (←)">❮</button>
+    <button id="next" class="icon wide" aria-label="Next frame" title="Next frame (→)">❯</button>
+    <div class="pick" id="speed" role="group" aria-label="Speed"></div>
+    <div class="grow"></div>
+    <select id="view" aria-label="Camera"><option value="three">Diagonal</option><option value="cross">Other diagonal</option><option value="side">Side</option><option value="front">Front</option><option value="back">Back</option><option value="top">Top</option><option value="free" hidden>Free angle</option></select>
+   </div>
+   <div class="row" id="acts"></div>
+  </section>
+  <aside id="side" hidden></aside>
+ </div>
+</main>
+<script type="module" src="lab/lab.js"></script>
+</body>
+</html>

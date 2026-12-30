@@ -1,0 +1,7 @@
+/target
+/node_modules
+/web/yatmaz.wasm
+/web/vendor
+/captures
+.DS_Store
+__pycache__/
