@@ -25,6 +25,11 @@ jobs:
       - run: ./run.sh --build
       - run: npm test
       - run: node scripts/bundle.mjs
+      # Counts visits to the project's own page, without cookies. Copies of this repository leave it out.
+      - if: github.repository == 'akatdev/yatmaz' && github.ref == 'refs/heads/main'
+        run: |
+          sed -i "s#</body>#<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{\"token\": \"c79edbb7fcdb41108a50ffd0b2205d57\"}'></script></body>#" target/laboratory/index.html
+          grep -q cloudflareinsights target/laboratory/index.html
       - uses: actions/upload-pages-artifact@v5
         if: github.ref == 'refs/heads/main' && !github.event.repository.private
         with:
